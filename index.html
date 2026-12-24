@@ -1,5 +1,4 @@
-
-  <!doctype html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -524,6 +523,23 @@ html::after{opacity:.045}
 .wz-say{display:block;margin-top:10px;background:#111;color:#fff;border:0;border-radius:99px;padding:5px 14px;font:500 .8rem Alexandria,sans-serif;cursor:pointer}
 @keyframes talk{from{transform:scale(.7,1)}to{transform:scale(1.1,3.6)}}
 @keyframes corep{50%{opacity:.3}}
+
+@media(max-width:480px){nav>.ico{display:inline-grid!important;width:32px;height:32px;flex:none}nav .logo{display:none}nav>.btn{display:none}}
+:root[data-theme=cosmic]{--bg:#05031a;--glow:#24105c;--ink:#f2f4ff;--soft:#b7b9e8;--hot:#00f5d4;--line:#8f7bff55;--glass:#7a5cff1f}
+:root[data-theme=cosmic] body::after{background:radial-gradient(50% 40% at 20% 20%,#00f5d455,transparent 70%),radial-gradient(55% 45% at 80% 35%,#b14cff66,transparent 70%),radial-gradient(60% 40% at 50% 90%,#ff3d9a44,transparent 70%),#05031a!important;animation:aurora 12s ease-in-out infinite alternate}
+@keyframes aurora{to{filter:hue-rotate(60deg);transform:scale(1.15)}}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none}:root[data-theme=cosmic] #stars{display:block}
+.wz-bot .x-ant{stroke:#ff6600;stroke-width:12}.wz-bot .x-orb{fill:#ffb066;animation:orb 1.6s ease-in-out infinite}@keyframes orb{50%{opacity:.35}}
+.wz-bot .x-ear{fill:url(#wzO)}.wz-bot .x-blush{fill:#ff5d8f;opacity:.6}.wz-bot .x-hand{fill:url(#wzW);animation:hand 2.4s ease-in-out infinite}.wz-bot .x-hand+.x-hand{animation-delay:-1.2s}@keyframes hand{50%{transform:translateY(-28px)}}
+.wz-bot .eyes rect{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}@keyframes blink{94%,98%{transform:none}96%{transform:scaleY(.1)}}
+#hello{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#000c;backdrop-filter:blur(10px);padding:20px;text-align:center;color:#fff}
+#hello svg{width:170px;margin:auto}#hello h3{font-size:1.8rem}#hello p{max-width:32ch;margin:8px auto 18px}#hello .btn{margin:4px}
+.pgrid{columns:3 220px;column-gap:14px}.pgrid figure{break-inside:avoid;margin-bottom:14px;border:1px solid var(--hot);border-radius:16px;overflow:hidden;cursor:pointer}
+.pgrid img{display:block;width:100%;transition:scale .4s}.pgrid figure:hover img{scale:1.06}.pgrid .ph{aspect-ratio:4/5;display:grid;place-items:center;cursor:default;font-size:2rem;background:var(--glass)}
+#lb{position:fixed;inset:0;z-index:21;background:#000e;display:grid;place-items:center}#lb[hidden]{display:none}#lb img{max-width:94vw;max-height:90vh}
+body.photo-page>section:not(#photo){display:none}body:not(.photo-page)>#photo{display:none}
+#photo{min-height:80vh}#count{display:block;width:100%;text-align:center;font-weight:500;color:var(--hot)}
+#gift{text-align:center}#gimg{display:block;width:min(240px,70vw);margin:20px auto;border-radius:24px;border:1px solid var(--hot);box-shadow:0 0 30px #ff660088}#gimg[hidden],#gdl[hidden]{display:none}#gbtn{font-size:1.3rem;padding:14px 34px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
 </head>
@@ -549,7 +565,7 @@ html::after{opacity:.045}
 
 <nav>
   <span class="logo" role="img" aria-label="Logo"></span>
-  <div><a href="#works">Work</a><a href="#services">Services</a><a href="#approach">Approach</a></div>
+  <div><a href="#works">Work</a><a href="#services">Services</a><a href="#approach">Approach</a><a href="#photo" id="pl">Photos</a></div>
   <button class="ico" id="theme" aria-label="Toggle light and dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
   <button class="ico" id="lang" type="button" aria-label="Arabic / English"></button>
   <a class="btn" href="#contact">Get in touch ↗</a>
@@ -596,6 +612,7 @@ html::after{opacity:.045}
   <div class="tabs" role="tablist"></div>
   <div class="gal"></div>
 </section>
+<section id="photo"><h2></h2><div class="pgrid"></div></section>
 <dialog id="zoom"><button type="button" aria-label="Close">✕</button><img alt=""></dialog>
 
 
@@ -622,6 +639,7 @@ html::after{opacity:.045}
   </ol>
 </section>
 
+<section id="gift"><h2></h2><button class="btn" id="gbtn"></button><img id="gimg" alt="" hidden><a class="btn" id="gdl" download="walid-gift.png" hidden></a></section>
 <section id="brief">
   <h2>Project planner</h2>
   <div class="panel">
@@ -655,7 +673,7 @@ html::after{opacity:.045}
   <a class="btn" href="#contact">Book a call</a>
 </section>
 
-<footer><span>© 2026 <span class="name"></span></span><a href="#">Back to top</a><div class="icons"><a class="ico" id="ig" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><a class="ico" id="em" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div></footer>
+<footer><span id="count"></span><span>© 2026 <span class="name"></span></span><a href="#">Back to top</a><div class="icons"><a class="ico" id="ig" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><a class="ico" id="em" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div></footer>
 
 <button id="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="on-w" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="off-x" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <div id="wizo">
@@ -695,7 +713,7 @@ lang.onclick=()=>{try{localStorage.setItem('lang',isAr?'en':'ar')}catch(e){}loca
 </script>
 <script>
 // Edit your details here
-const ME={name:"Goual Walid",email:"you@example.com",insta:"yourname"};
+const ME={name:"Goual Walid",email:"Walidsummer10@gmail.com",insta:"walid_creates"};
 
 document.querySelectorAll('.name').forEach(e=>e.textContent=ME.name);
 mail.textContent=ME.email; mail.href='mailto:'+ME.email;
@@ -709,7 +727,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 document.querySelectorAll('[data-n],.steps li').forEach(e=>io.observe(e));
 
 ig.href=insta.href; em.href=mail.href;
-theme.onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'':'light'};
+const MODES=['','light','cosmic'],setMode=m=>{document.documentElement.dataset.theme=m;theme.textContent=m==='light'?'☀️':m==='cosmic'?'🌌':'🌙';try{localStorage.setItem('mode',m)}catch(e){}};
+let mode='';try{mode=localStorage.getItem('mode')||''}catch(e){}setMode(mode);
+theme.onclick=()=>setMode(MODES[(MODES.indexOf(document.documentElement.dataset.theme||'')+1)%3]);
 if(matchMedia('(pointer:fine)').matches){
   const d=document.body.appendChild(document.createElement('div'));d.id='dot';
   d.innerHTML='<svg viewBox="-15 -15 465 465"><g transform="rotate(-40) translate(-471 -463)"><path fill-rule="evenodd" d="M471 463 640 888 472 817 307 888ZM473 616 427 736 473 716 521 736Z"/></g></svg>';
@@ -815,7 +835,7 @@ const chord=()=>{const t=ac.currentTime;CHORDS[chordNo++%4].forEach((f,i)=>[-4,4
 const startPad=()=>{stopPad();pad=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;
   pad.gain.setValueAtTime(0,ac.currentTime);pad.gain.linearRampToValueAtTime(1,ac.currentTime+1.5);pad.connect(lp).connect(ac.destination);chord();padTimer=setInterval(chord,7000)};
 const stopPad=()=>{clearInterval(padTimer);if(pad){pad.gain.setTargetAtTime(0,ac.currentTime,.25);pad=null}};
-const snd=document.getElementById('snd'),music=new Audio('music.mp3');music.loop=true;music.volume=.25;let ac,soundOn=false;
+const snd=document.getElementById('snd'),music=new Audio('music.mp3');music.loop=true;music.volume=.2;let ac,soundOn=false;
 const tone=(f,to,dur,vol,type='sine')=>{if(!soundOn||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+dur);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)};
@@ -825,6 +845,8 @@ document.addEventListener('visibilitychange',()=>{if(ac&&soundOn)document.hidden
 const HOT='a,button,summary,.chips label,.node';let lastHot;
 addEventListener('pointerover',e=>{const h=e.target.closest(HOT);if(h&&h!==lastHot&&e.pointerType==='mouse')tone(1400,1900,.05,.025);lastHot=h});
 addEventListener('click',e=>{if(e.target.closest(HOT)&&!e.target.closest('#snd'))tone(420,180,.14,.12,'triangle')});
+// Wizo extras
+document.querySelector('.wz-bot svg').insertAdjacentHTML('beforeend','<path class="x-ant" d="M340 340 255 200"/><circle class="x-orb" cx="255" cy="200" r="30"/><rect class="x-ear" x="270" y="385" width="48" height="110" rx="24"/><rect class="x-ear" x="624" y="385" width="48" height="110" rx="24"/><ellipse class="x-blush" cx="378" cy="485" rx="25" ry="13"/><ellipse class="x-blush" cx="564" cy="485" rx="25" ry="13"/><circle class="x-hand" cx="245" cy="760" r="40"/><circle class="x-hand" cx="697" cy="760" r="40"/>');
 // Wizo, the guide
 (()=>{const w=document.getElementById('wizo'),box=w.querySelector('.wz-box'),txt=box.querySelector('p'),go=box.querySelector('.wz-go'),eyes=w.querySelector('.eyes');
 const L=(en,ar)=>isAr?ar:en;let timer,muted=false;
@@ -833,6 +855,7 @@ const TIPS=[
  ['.hero',L('This is what Walid does: brand identities with character.','هذا ما يفعله وليد: هويات بصرية لها شخصية.')],
  ['#motion',L('Tap the logo to watch it come alive again.','اضغط على اللوغو لتشاهد حركته من جديد.')],
  ['#works',L('Pick a category to browse the work.','اختر قسمًا لتتصفح الأعمال.')],
+ ['#photo',L('These are Walid’s own photographs.','هذا تصوير وليد الخاص.')],
  ['#services',L('Hover a service to see it in action.','مرّر على أي خدمة لتراها.')],
  ['#approach',L('Every project goes from a point to an identity.','كل مشروع يبدأ بنقطة وينتهي بهوية.')],
  ['#brief',L('Answer three questions and your brief is ready.','أجب عن ثلاثة أسئلة ويصير طلبك جاهزًا.')],
@@ -840,10 +863,11 @@ const TIPS=[
 // voice (uses the best voice installed on the visitor's device)
 const tts=window.speechSynthesis,vb=document.createElement('button');let voice=false;vb.type='button';vb.className='wz-say';box.append(vb);
 const label=()=>vb.textContent=voice?L('🔊 Voice on','🔊 الصوت يعمل'):L('🔈 Turn on my voice','🔈 شغّل صوتي');
-const speak=text=>{if(!voice||!tts)return;tts.cancel();const u=new SpeechSynthesisUtterance(text),lg=isAr?'ar':'en';
-  const list=tts.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lg));
-  u.voice=list.find(v=>/natural|neural|google|premium|enhanced/i.test(v.name))||list[0]||null;u.lang=isAr?'ar-SA':'en-US';u.rate=.98;u.pitch=1.08;
-  u.onstart=()=>w.classList.add('talk');u.onend=u.onerror=()=>w.classList.remove('talk');tts.speak(u)};
+const best=lg=>tts.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lg)).sort((p,q)=>score(q)-score(p))[0];
+const score=v=>(/natural|neural/i.test(v.name)?4:0)+(/premium|enhanced|siri/i.test(v.name)?3:0)+(/google/i.test(v.name)?2:0);
+const speak=text=>{if(!voice||!tts)return;tts.cancel();const v=best(isAr?'ar':'en');
+  (text.match(/[^.!?؟]+[.!?؟]*/g)||[text]).forEach(part=>{const u=new SpeechSynthesisUtterance(part.trim());if(v)u.voice=v;u.lang=v?v.lang:isAr?'ar-SA':'en-US';u.rate=.95;u.pitch=1.15;
+  u.onstart=()=>w.classList.add('talk');u.onend=u.onerror=()=>w.classList.remove('talk');tts.speak(u)})};
 vb.onclick=()=>{voice=!voice;label();clearTimeout(timer);if(voice)speak(txt.textContent);else{tts?.cancel();w.classList.remove('talk')}};
 label();if(!tts)vb.remove();
 const say=(text,menu,ms=6000)=>{clearTimeout(timer);speak(text);if(voice&&ms)ms=Math.max(ms,text.length*90);txt.textContent=text;go.innerHTML='';box.hidden=false;
@@ -871,8 +895,52 @@ const open=bot.onclick;bot.onclick=e=>{if(!moved)open(e);moved=false};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=TIPS.findIndex(t=>e.target.matches(t[0]));if(i===seen)return;seen=i;
   roam();if(!muted)say(TIPS[i][1])}),{rootMargin:'-45% 0px -45% 0px'});
 TIPS.forEach(([q])=>{const el=document.querySelector(q);if(el)io.observe(el)});
-setTimeout(()=>say(TIPS[0][1]),1500);
+const hi=document.createElement('div');hi.id='hello';const msg=L('Welcome! I’m Wizo. Happy to have you in Walid’s world.','أهلًا وسهلًا! أنا ويزو، فرحان بيك في عالم وليد.');
+hi.innerHTML=`<div>${w.querySelector('.wz-bot svg').outerHTML}<h3>${L('Hello 👋','مرحبًا 👋')}</h3><p>${msg}</p><button class="btn" data-v="1">${L('Enter with voice 🔊','ادخل مع الصوت 🔊')}</button><button class="btn" data-v="">${L('Enter quietly','ادخل بلا صوت')}</button></div>`;
+document.body.append(hi);hi.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;voice=!!b.dataset.v&&!!tts;label();hi.remove();if(voice&&!soundOn)snd.click();say(msg)};
 addEventListener('pointermove',e=>{const r=eyes.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top,e.clientX-r.left-r.width/2);eyes.style.translate=Math.cos(a)*14+'px '+Math.sin(a)*14+'px'})})();
+</script>
+<div id="lb" hidden><img alt=""></div><canvas id="stars"></canvas>
+<script>
+// صورك: حطها في مجلد photos بجنب index.html وسميها 1.jpg 2.jpg ...
+(()=>{const PHOTOS=Array.from({length:12},(_,i)=>`photos/${i+1}.jpg`);
+const sec=document.getElementById('photo'),g=sec.querySelector('.pgrid'),lb=document.getElementById('lb');
+sec.querySelector('h2').textContent=isAr?'تصويري':'Photography';if(isAr)document.getElementById('pl').textContent='تصويري';
+const empty=()=>g.innerHTML='<figure class="ph">📷</figure>'.repeat(6);let left=PHOTOS.length,ok=0;
+Promise.all(PHOTOS.map(src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}))).then(a=>{a=a.filter(Boolean);if(!a.length)return empty();
+a.forEach(im=>{im.alt='';const f=document.createElement('figure');f.append(im);f.onclick=()=>{lb.firstChild.src=im.src;lb.hidden=false};g.append(f)})});
+lb.onclick=()=>lb.hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+const c=document.getElementById('stars'),x=c.getContext('2d');const S=Array.from({length:140},()=>[Math.random(),Math.random(),Math.random()*1.6+.3]);
+const draw=t=>{if(document.documentElement.dataset.theme==='cosmic'){c.width=innerWidth;c.height=innerHeight;x.fillStyle='#fff';
+S.forEach(([a,b,r],i)=>{x.globalAlpha=.5+.5*Math.sin(t/600+i);x.beginPath();x.arc(a*c.width,(b*c.height+t*r*.008)%c.height,r,0,7);x.fill()});
+const k=(t%4000)/700;if(k<1){x.globalAlpha=1-k;x.strokeStyle='#00f5d4';x.lineWidth=2;x.beginPath();const px=c.width*(.9-k*.7),py=c.height*(.05+k*.35);x.moveTo(px,py);x.lineTo(px+70,py-35);x.stroke()}}
+requestAnimationFrame(draw)};requestAnimationFrame(draw)})();
+</script>
+<script>
+// صفحة التصوير وحدها
+const page=()=>{const on=location.hash==='#photo';document.body.classList.toggle('photo-page',on);
+  if(on)scrollTo(0,0);else if(location.hash.length>1)document.querySelector(location.hash)?.scrollIntoView()};
+addEventListener('hashchange',page);page();
+// عداد الزوار + إشعار
+(()=>{const NTFY='goualwalid-visit-7k3q9x'; // بدلو بكلمة سرية خاصة بيك
+const API='https://abacus.jasoncameron.dev',KEY='/goualwalid-portfolio/visits';
+let seen=false;try{seen=!!sessionStorage.getItem('v')}catch(e){}
+fetch(API+(seen?'/get':'/hit')+KEY).then(r=>r.json()).then(d=>{
+  count.textContent=(isAr?'👁 عدد الزيارات: ':'👁 Visits: ')+d.value;
+  if(seen)return;try{sessionStorage.setItem('v','1')}catch(e){}
+  if(location.protocol.startsWith('http'))fetch('https://ntfy.sh/'+NTFY,{method:'POST',body:'زائر جديد دخل للموقع. المجموع: '+d.value}).catch(()=>{});
+}).catch(()=>{})})();
+</script>
+<script>
+// هدية: خلفية هاتف باللوغو
+(()=>{const g=document.getElementById('gift'),btn=document.getElementById('gbtn'),img=document.getElementById('gimg'),dl=document.getElementById('gdl'),L=(e,a)=>isAr?a:e;
+g.querySelector('h2').textContent=L('A little gift','هدية خفيفة ليك');btn.textContent=L('🎁 Open your gift','🎁 افتح هديتك');dl.textContent=L('Download wallpaper','حمّل الخلفية');
+btn.onclick=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+x.fillStyle='#000';x.fillRect(0,0,1080,1920);const gr=x.createRadialGradient(540,900,0,540,900,900);gr.addColorStop(0,'#3a1800');gr.addColorStop(1,'#000');x.fillStyle=gr;x.fillRect(0,0,1080,1920);
+x.save();x.translate(540,900);x.scale(.85,.85);x.translate(-471,-544);x.fillStyle='#ff6600';x.shadowColor='#ff6600';x.shadowBlur=60;
+['M173 200 313 262 395 467 334 606ZM769 200 628 262 547 467 607 606Z','M471 463 640 888 472 817 307 888ZM473 616 427 736 473 716 521 736Z','M408 306 471 333 532 306 471 463Z'].forEach(d=>x.fill(new Path2D(d),'evenodd'));x.restore();
+x.fillStyle='#fff';x.textAlign='center';x.font='800 64px Alexandria,sans-serif';x.fillText(ME.name,540,1450);x.fillStyle='#bdbdbd';x.font='300 40px Alexandria,sans-serif';x.fillText('@'+ME.insta,540,1525);
+img.src=dl.href=c.toDataURL('image/png');img.hidden=dl.hidden=false;btn.hidden=true};})();
 </script>
 </body>
 </html>
