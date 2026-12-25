@@ -574,6 +574,15 @@ body.photo-page>#topbar{display:none}
 #wizo .wz-box[hidden]{display:none!important}
 .clead{margin:12px 0 22px;color:var(--soft)}.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .cgrid figure{aspect-ratio:9/16;border:1px solid var(--hot);border-radius:18px;overflow:hidden;display:grid;place-items:center;background:var(--glass);font-size:2rem}.cgrid video{width:100%;height:100%;object-fit:cover}
+#cl{display:none!important}
+body:not(.content-page)>#content{display:none}
+body.content-page>:not(#content):not(script){display:none!important}
+body.content-page>#content{position:fixed;inset:0;z-index:15;overflow:auto;margin:0;max-width:none;width:auto;padding:0 16px 50px;color:#fff;background:linear-gradient(160deg,#12002e,#5b16c9 45%,#ff2d7a 80%,#ff6600)}
+#content .phead{background:#0004;margin:0 -16px;padding:14px 16px}#content .phead a{color:#fff;border-color:#fff}
+body.content-page h2{color:#fff!important;-webkit-text-fill-color:#fff;text-align:center;margin-top:40px}body.content-page h2::after{background:#ffe14d;margin:10px auto}
+body.content-page .clead{color:#fff;text-align:center}#content .cgrid{max-width:900px;margin:auto}
+#cbtn{display:flex;gap:8px;align-items:center;flex:none;height:48px;padding:0 16px;border-radius:99px;background:#000;color:#fff;border:2px solid #ff6600;box-shadow:0 0 18px #ff660077;text-decoration:none;font-weight:700}
+@media(max-width:760px){#cbtn{width:46px;height:46px;padding:0;justify-content:center;box-sizing:border-box}#cbtn span{display:none}#topbar{gap:5px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
 </head>
@@ -1025,6 +1034,15 @@ sec.querySelector('.clead').textContent=L('I’m also a content creator: ideas, 
 [1,2,3].forEach(n=>{const f=document.createElement('figure'),v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';
 v.onerror=()=>f.textContent='🎬';v.onplay=()=>{music.volume=0;g.querySelectorAll('video').forEach(o=>o!==v&&o.pause())};v.onpause=()=>music.volume=.08;
 v.src=`content-${n}.mp4`;f.append(v);g.append(f)})})();
+</script>
+<script>
+// صفحة صناعة المحتوى
+(()=>{const L=(e,a)=>isAr?a:e,sec=document.getElementById('content'),bar=document.getElementById('topbar');
+sec.insertAdjacentHTML('afterbegin',`<div class="phead"><b>${ME.name}</b><a href="#top">${L('Back','رجوع')} ✕</a></div>`);
+const b=document.createElement('a');b.id='cbtn';b.href='#content';b.setAttribute('aria-label',L('Content creation','صناعة المحتوى'));b.innerHTML='🎬<span>'+L('Content','المحتوى')+'</span>';bar.append(b);
+const set=()=>{const on=location.hash==='#content';document.body.classList.toggle('content-page',on);
+if(on)sec.scrollTop=0;else sec.querySelectorAll('video').forEach(v=>v.pause())};
+addEventListener('hashchange',set);set()})();
 </script>
 </body>
 </html>
