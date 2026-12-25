@@ -584,6 +584,30 @@ body.content-page .clead{color:#fff;text-align:center}#content .cgrid{max-width:
 #cbtn{display:flex;gap:8px;align-items:center;flex:none;height:48px;padding:0 16px;border-radius:99px;background:#000;color:#fff;border:2px solid #ff6600;box-shadow:0 0 18px #ff660077;text-decoration:none;font-weight:700}
 @media(max-width:760px){#cbtn{width:46px;height:46px;padding:0;justify-content:center;box-sizing:border-box}#cbtn span{display:none}#topbar{gap:5px}}
 .hero-x{margin:0 auto;width:100%}.hero-x::after{display:none}.hero-x .cap h1,.hero-x .cap p{color:#fff}.hero-x .back{fill:#ffe14d}.hero-x .btn{cursor:pointer}
+
+/* ===== الهدية ===== */
+#gift{text-align:center}
+.gbox{display:block;position:relative;width:170px;height:170px;margin:30px auto 10px;border:0;background:none;cursor:pointer;animation:wig 2.4s infinite;filter:drop-shadow(0 0 26px #ff660088)}
+.gbox b{position:absolute;border-radius:10px;background:linear-gradient(90deg,transparent 42%,#fff 42% 58%,transparent 58%),linear-gradient(135deg,#ff8a2a,#e24e00)}
+.gbox .box{inset:60px 12px 0}
+.gbox .lid{inset:32px 0 auto;height:36px;z-index:1;transition:.7s cubic-bezier(.3,1.6,.5,1);box-shadow:0 6px 10px #0006}
+.gbox .lid::before{content:"🎀";position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:3rem;line-height:1}
+.gbox.pop{animation:none}.gbox.pop .lid{translate:40px -90px;rotate:28deg;opacity:0}
+@keyframes wig{70%,100%{rotate:0deg}75%,85%{rotate:-7deg}80%,90%{rotate:7deg}}
+.conf{position:fixed;width:9px;height:14px;z-index:50;pointer-events:none}
+.gphone{position:relative;width:min(250px,70vw)}.gphone img{display:block;width:100%!important}
+.gphone time{position:absolute;top:9%;left:0;right:0;font:300 3.4rem Alexandria,sans-serif;color:#fff;text-shadow:0 0 8px #000a;direction:ltr}
+.gst{display:flex;gap:8px}.gst button{flex:1;min-height:44px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.gst button[aria-pressed=true]{background:var(--hot);color:#000}
+.gsw{flex-wrap:wrap}
+.gbox[hidden],.ghint[hidden],.gopen[hidden]{display:none}
+.gopen{display:flex;justify-content:center;align-items:center;gap:34px;flex-wrap:wrap;animation:enter .7s both}
+.gopen img{width:min(250px,70vw);border-radius:30px;border:6px solid #222}
+.gside{display:grid;gap:16px;width:min(320px,100%)}
+.gsw{display:flex;gap:8px;justify-content:center}
+.gsw button{flex:1 0 30%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;cursor:pointer}
+.gsw button::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);border:1px solid #888;margin-inline-end:6px}
+.gsw button[aria-pressed=true]{border:2px solid var(--hot)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
 </head>
@@ -978,15 +1002,45 @@ fetch(API+(seen?'/get':'/hit')+KEY).then(r=>r.json()).then(d=>{
 }).catch(()=>{})})();
 </script>
 <script>
-// هدية: خلفية هاتف باللوغو
-(()=>{const g=document.getElementById('gift'),btn=document.getElementById('gbtn'),img=document.getElementById('gimg'),dl=document.getElementById('gdl'),L=(e,a)=>isAr?a:e;
-g.querySelector('h2').textContent=L('A little gift','هدية خفيفة ليك');btn.textContent=L('🎁 Open your gift','🎁 افتح هديتك');dl.textContent=L('Download wallpaper','حمّل الخلفية');
-btn.onclick=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
-x.fillStyle='#000';x.fillRect(0,0,1080,1920);const gr=x.createRadialGradient(540,900,0,540,900,900);gr.addColorStop(0,'#3a1800');gr.addColorStop(1,'#000');x.fillStyle=gr;x.fillRect(0,0,1080,1920);
-x.save();x.translate(540,900);x.scale(.85,.85);x.translate(-471,-544);x.fillStyle='#ff6600';x.shadowColor='#ff6600';x.shadowBlur=60;
-['M173 200 313 262 395 467 334 606ZM769 200 628 262 547 467 607 606Z','M471 463 640 888 472 817 307 888ZM473 616 427 736 473 716 521 736Z','M408 306 471 333 532 306 471 463Z'].forEach(d=>x.fill(new Path2D(d),'evenodd'));x.restore();
-x.fillStyle='#fff';x.textAlign='center';x.font='800 64px Alexandria,sans-serif';x.fillText(ME.name,540,1450);x.fillStyle='#bdbdbd';x.font='300 40px Alexandria,sans-serif';x.fillText('@'+ME.insta,540,1525);
-img.src=dl.href=c.toDataURL('image/png');img.hidden=dl.hidden=false;btn.hidden=true};})();
+// هدية: صندوق + خلفية هاتف باسم الزائر
+(()=>{const g=document.getElementById('gift'),L=(e,a)=>isAr?a:e;
+g.innerHTML=`<h2>${L('A gift for you','هدية ليك')}</h2>
+<button type="button" class="gbox" aria-label="${L('Open the gift','افتح الهدية')}"><b class="lid"></b><b class="box"></b></button>
+<p class="ghint">${L('Tap the box','اضغط على الصندوق')}</p>
+<div class="gopen" hidden><div class="gphone"><img alt="${L('Your wallpaper','خلفيتك')}"><time></time></div><div class="gside">
+<label>${L('Put your name on it','اكتب اسمك عليها')}<input maxlength="18"></label>
+<div class="gsw"></div><div class="gst"></div>
+<a class="btn gdl" download="gift-wallpaper.png">${L('Download','حمّل الخلفية')}</a>
+<button type="button" class="btn gsh" hidden>${L('Share','شارك')}</button></div></div>`;
+const q=x=>g.querySelector(x),img=q('img'),inp=q('input');
+const TH=[{n:L('Ember','جمر'),bg:'#000',glow:'#4a1f00',logo:'#ff6600',ink:'#fff'},
+{n:L('Sunrise','شروق'),bg:'#ff6600',glow:'#ff9a4d',logo:'#000',ink:'#000'},
+{n:L('Paper','ورق'),bg:'#f4efe6',glow:'#fff',logo:'#ff6600',ink:'#1c1b19'},
+{n:L('Night','ليل'),bg:'#05031a',glow:'#24105c',logo:'#00f5d4',ink:'#fff'},
+{n:L('Rose','وردي'),bg:'#2b0618',glow:'#8a1650',logo:'#ff7ab6',ink:'#fff'}];
+let style=0;
+const P=['M173 200 313 262 395 467 334 606ZM769 200 628 262 547 467 607 606Z','M471 463 640 888 472 817 307 888ZM473 616 427 736 473 716 521 736Z','M408 306 471 333 532 306 471 463Z'];
+let t=TH[0];
+const draw=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+x.fillStyle=t.bg;x.fillRect(0,0,1080,1920);const r=x.createRadialGradient(540,900,0,540,900,900);r.addColorStop(0,t.glow);r.addColorStop(1,t.bg);x.fillStyle=r;x.fillRect(0,0,1080,1920);
+if(style===1){x.globalAlpha=.16;x.fillStyle=t.logo;for(let row=0;row<9;row++)for(let col=0;col<5;col++){x.save();x.translate(col*240+(row%2)*120,row*230+60);x.scale(.2,.2);x.translate(-471,-544);P.forEach(d=>x.fill(new Path2D(d),'evenodd'));x.restore()}x.globalAlpha=1}
+if(style===2){x.strokeStyle=t.logo;x.lineWidth=3;for(let k=1;k<8;k++){x.globalAlpha=1-k/8;x.beginPath();x.arc(540,900,250+k*85,0,7);x.stroke()}x.globalAlpha=1}
+x.save();x.translate(540,900);x.scale(.85,.85);x.translate(-471,-544);x.fillStyle=t.logo;P.forEach(d=>x.fill(new Path2D(d),'evenodd'));x.restore();
+x.fillStyle=t.ink;x.textAlign='center';x.direction=isAr?'rtl':'ltr';x.font='800 72px Alexandria,sans-serif';x.fillText(inp.value.trim()||ME.name,540,1450,960);
+x.globalAlpha=.65;x.font='300 36px Alexandria,sans-serif';x.direction='ltr';x.fillText('@'+ME.insta,540,1530);
+img.src=q('.gdl').href=c.toDataURL('image/png')};
+TH.forEach((th,k)=>{const b=document.createElement('button');b.type='button';b.textContent=th.n;b.style.setProperty('--c',th.bg);b.setAttribute('aria-pressed',!k);
+b.onclick=()=>{t=th;g.querySelectorAll('.gsw button').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()};q('.gsw').append(b)});
+inp.oninput=draw;
+[L('Clean','بسيط'),L('Pattern','نقش'),L('Rings','دوائر')].forEach((n,k)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',!k);
+b.onclick=()=>{style=k;g.querySelectorAll('.gst button').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()};q('.gst').append(b)});
+const clock=()=>q('time').textContent=new Date().toTimeString().slice(0,5);clock();setInterval(clock,30000);
+const boom=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let k=0;k<60;k++){const p=document.createElement('i');p.className='conf';p.style.background=['#ff6600','#fff','#ffe14d','#ff2d7a','#00f5d4'][k%5];document.body.append(p);
+const a=Math.random()*6.28,d=80+Math.random()*220,r=g.querySelector('.gbox').getBoundingClientRect();p.style.left=r.left+r.width/2+'px';p.style.top=r.top+r.height/2+'px';
+p.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-80}px) rotate(${d*3}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.2}px,${Math.sin(a)*d+200}px) rotate(${d*6}deg)`,opacity:0}],{duration:1400+Math.random()*600,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}};
+q('.gbox').onclick=()=>{const b=q('.gbox');if(b.classList.contains('pop'))return;b.classList.add('pop');boom();setTimeout(()=>{b.hidden=q('.ghint').hidden=true;q('.gopen').hidden=false;document.fonts.ready.then(draw)},900)};
+if(navigator.canShare){const sh=q('.gsh');sh.hidden=false;sh.onclick=async()=>{const f=new File([await(await fetch(img.src)).blob()],'gift.png',{type:'image/png'});if(navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else q('.gdl').click()}}
+})();
 </script>
 <script>
 (()=>{const L=(e,a)=>isAr?a:e,$=id=>document.getElementById(id);
