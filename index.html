@@ -570,6 +570,10 @@ body.photo-page,body.photo-page>#photo{background:linear-gradient(160deg,#ff6600
 #topbar nav{position:static;margin:0;flex:0 1 720px;min-width:0}#topbar #swim{margin:0;flex:none;height:48px;padding:0 16px;box-sizing:border-box}
 @media(max-width:760px){#topbar #swim{width:46px;height:46px;padding:0;justify-content:center}#topbar #swim span{display:none}}
 body.photo-page>#topbar{display:none}
+#wizo .wz-box{position:absolute!important;left:auto!important;right:0!important;top:auto!important;bottom:calc(100% + 8px)!important;width:min(260px,calc(100vw - 32px))!important;transform:none!important;translate:none!important;max-height:50vh;overflow:auto}
+#wizo .wz-box[hidden]{display:none!important}
+.clead{margin:12px 0 22px;color:var(--soft)}.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cgrid figure{aspect-ratio:9/16;border:1px solid var(--hot);border-radius:18px;overflow:hidden;display:grid;place-items:center;background:var(--glass);font-size:2rem}.cgrid video{width:100%;height:100%;object-fit:cover}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
 </head>
@@ -595,7 +599,7 @@ body.photo-page>#topbar{display:none}
 
 <nav>
   <span class="logo" role="img" aria-label="Logo"></span>
-  <div><a href="#works">Work</a><a href="#services">Services</a><a href="#approach">Approach</a><a href="#photo" id="pl">Photos</a></div>
+  <div><a href="#works">Work</a><a href="#services">Services</a><a href="#approach">Approach</a><a href="#content" id="cl"></a><a href="#photo" id="pl">Photos</a></div>
   <button class="ico" id="theme" aria-label="Toggle light and dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
   <button class="ico" id="lang" type="button" aria-label="Arabic / English"></button>
   <a class="btn" href="#contact">Get in touch ↗</a>
@@ -670,6 +674,7 @@ body.photo-page>#topbar{display:none}
 </section>
 
 <section id="gift"><h2></h2><button class="btn" id="gbtn"></button><img id="gimg" alt="" hidden><a class="btn" id="gdl" download="walid-gift.png" hidden></a></section>
+<section id="content"><h2></h2><p class="clead"></p><div class="cgrid"></div></section>
 <section id="join"><h2></h2><form id="jf"><input name="name" required maxlength="40"><input name="contact" maxlength="60"><button class="btn"></button><p id="jmsg" aria-live="polite"></p><a class="btn" id="jig" target="_blank" rel="noopener" href="https://ig.me/m/walid_creates"></a></form></section>
 <section id="brief">
   <h2>Project planner</h2>
@@ -866,7 +871,7 @@ const chord=()=>{const t=ac.currentTime;CHORDS[chordNo++%4].forEach((f,i)=>[-4,4
 const startPad=()=>{stopPad();pad=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;
   pad.gain.setValueAtTime(0,ac.currentTime);pad.gain.linearRampToValueAtTime(1,ac.currentTime+1.5);pad.connect(lp).connect(ac.destination);chord();padTimer=setInterval(chord,7000)};
 const stopPad=()=>{clearInterval(padTimer);if(pad){pad.gain.setTargetAtTime(0,ac.currentTime,.25);pad=null}};
-const snd=document.getElementById('snd'),music=new Audio('music.mp3');music.loop=true;music.volume=.2;let ac,soundOn=false;
+const snd=document.getElementById('snd'),music=new Audio('music.mp3');music.loop=true;music.volume=.08;let ac,soundOn=false;
 const tone=(f,to,dur,vol,type='sine')=>{if(!soundOn||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+dur);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)};
@@ -897,8 +902,8 @@ const label=()=>vb.textContent=voice?L('🔊 Voice on','🔊 الصوت يعمل
 const best=lg=>tts.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lg)).sort((p,q)=>score(q)-score(p))[0];
 const score=v=>(/natural|neural/i.test(v.name)?4:0)+(/premium|enhanced|siri/i.test(v.name)?3:0)+(/google/i.test(v.name)?2:0);
 const speak=text=>{if(!voice||!tts)return;tts.cancel();const v=best(isAr?'ar':'en');
-  (text.match(/[^.!?؟]+[.!?؟]*/g)||[text]).forEach(part=>{const u=new SpeechSynthesisUtterance(part.trim());if(v)u.voice=v;u.lang=v?v.lang:isAr?'ar-SA':'en-US';u.rate=.95;u.pitch=1.15;
-  u.onstart=()=>w.classList.add('talk');u.onend=u.onerror=()=>w.classList.remove('talk');tts.speak(u)})};
+  (text.match(/[^.!?؟]+[.!?؟]*/g)||[text]).forEach(part=>{const u=new SpeechSynthesisUtterance(part.trim());if(v)u.voice=v;u.lang=v?v.lang:isAr?'ar-SA':'en-US';u.rate=.95;u.pitch=1.15;u.volume=1;
+  u.onstart=()=>{w.classList.add('talk');music.volume=.03};u.onend=u.onerror=()=>{w.classList.remove('talk');music.volume=.08};tts.speak(u)})};
 vb.onclick=()=>{voice=!voice;label();clearTimeout(timer);if(voice)speak(txt.textContent);else{tts?.cancel();w.classList.remove('talk')}};
 label();if(!tts)vb.remove();
 const say=(text,menu,ms=6000)=>{clearTimeout(timer);speak(text);if(voice&&ms)ms=Math.max(ms,text.length*90);txt.textContent=text;go.innerHTML='';box.hidden=false;
@@ -1011,6 +1016,15 @@ sec.insertAdjacentHTML('beforeend',`<a class="pcta" href="mailto:${ME.email}?sub
 const set=()=>{const on=location.hash==='#photo';b.href=on?'#top':'#photo';b.innerHTML='<svg viewBox="163 190 616 708"><path fill-rule="evenodd" d="M173 200 313 262 395 467 334 606ZM769 200 628 262 547 467 607 606ZM471 463 640 888 472 817 307 888ZM473 616 427 736 473 716 521 736ZM408 306 471 333 532 306 471 463Z"/></svg><span>'+L('Photography','بورتفوليو التصوير')+'</span>'};
 const bar=document.createElement('div'),nv=document.querySelector('nav');bar.id='topbar';nv.before(bar);bar.append(nv,b);b.setAttribute('aria-label',L('Photography','بورتفوليو التصوير'));
 addEventListener('hashchange',set);set()})();
+</script>
+<script>
+// صناعة المحتوى: ارفع content-1.mp4 و content-2.mp4 و content-3.mp4
+(()=>{const L=(e,a)=>isAr?a:e,sec=document.getElementById('content'),g=sec.querySelector('.cgrid');
+sec.querySelector('h2').textContent=L('Content creation','صناعة المحتوى');document.getElementById('cl').textContent=L('Content','المحتوى');
+sec.querySelector('.clead').textContent=L('I’m also a content creator: ideas, filming and editing.','أنا أيضًا صانع محتوى: فكرة، تصوير ومونتاج.');
+[1,2,3].forEach(n=>{const f=document.createElement('figure'),v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';
+v.onerror=()=>f.textContent='🎬';v.onplay=()=>{music.volume=0;g.querySelectorAll('video').forEach(o=>o!==v&&o.pause())};v.onpause=()=>music.volume=.08;
+v.src=`content-${n}.mp4`;f.append(v);g.append(f)})})();
 </script>
 </body>
 </html>
