@@ -995,11 +995,13 @@ addEventListener('hashchange',page);page();
 // عداد الزوار + إشعار
 (()=>{const NTFY='goualwalid-visit-7k3q9x'; // بدلو بكلمة سرية خاصة بيك
 const API='https://abacus.jasoncameron.dev',KEY='/goualwalid-portfolio/visits';
+// إشعار الزيارة مستقل عن العداد
+let told=false;try{told=!!sessionStorage.getItem('n')}catch(e){}
+if(!told&&location.protocol.startsWith('http'))fetch('https://ntfy.sh/'+NTFY,{method:'POST',body:'زائر جديد دخل للموقع'}).then(r=>{if(r.ok)sessionStorage.setItem('n','1')}).catch(()=>{});
 let seen=false;try{seen=!!sessionStorage.getItem('v')}catch(e){}
 fetch(API+(seen?'/get':'/hit')+KEY).then(r=>r.json()).then(d=>{
   count.textContent=(isAr?'👁 عدد الزيارات: ':'👁 Visits: ')+d.value;
   if(seen)return;try{sessionStorage.setItem('v','1')}catch(e){}
-  if(location.protocol.startsWith('http'))fetch('https://ntfy.sh/'+NTFY,{method:'POST',body:'زائر جديد دخل للموقع. المجموع: '+d.value}).catch(()=>{});
 }).catch(()=>{})})();
 </script>
 <script>
